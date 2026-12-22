@@ -1,3 +1,5 @@
+<!DOCTYPE html>
+<html lang="hi">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Puneet and Prachalika</title>
@@ -44,7 +46,7 @@
     unicode-range: U+0000-00FF, U+2000-206F
   }
 
-  /* Concept: one dark-first invitation film. A satin ribbon seals the cover, the cover parts onto a short video, then three painted backdrops play as timed scenes with slow camera drift and gold dust that forms the wedding date. */
+  /* Concept: one dark-first invitation film. A satin ribbon seals the cover, the cover parts onto a short video, then three painted backdrops play as timed scenes with slow camera drift. */
   :root {
     --night: #14060d;
     --velvet: #2a0a18;
@@ -130,6 +132,7 @@
     touch-action: pan-y;
     overscroll-behavior: contain;
     scroll-behavior: auto;
+    scroll-snap-type: y mandatory;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none
   }
@@ -139,6 +142,8 @@
   }
 
   .sc {
+    scroll-snap-align: var(--snap-align, center center);
+    scroll-snap-stop: var(--snap-stop, normal);
     position: relative;
     height: 100%;
     width: min(100vw, 56.25vh);
@@ -156,15 +161,6 @@
     box-shadow: 0 0 0 1px rgba(217, 174, 85, .22), 0 12px 34px rgba(0, 0, 0, .55);
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden
-  }
-
-  .fxd {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 4;
-    pointer-events: none
   }
 
   #fxg {
@@ -242,6 +238,43 @@
 
   #music.off svg {
     opacity: .5
+  }
+
+  #snapbtn {
+    left: max(12px, env(safe-area-inset-left, 0px));
+    z-index: 31;
+    padding: 9px 10px
+  }
+
+  #snappanel {
+    position: absolute;
+    left: max(12px, env(safe-area-inset-left, 0px));
+    top: calc(env(safe-area-inset-top, 0px) + 60px);
+    z-index: 31;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 14px;
+    border: 1px solid rgba(246, 220, 146, .55);
+    background: rgba(20, 6, 13, .92);
+    font: 600 13px/1.3 system-ui, sans-serif
+  }
+
+  #snappanel label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px
+  }
+
+  #snappanel select {
+    font: inherit;
+    padding: 4px 6px;
+    border-radius: 8px;
+    background: #2a0a18;
+    color: var(--gold-hi);
+    border: 1px solid rgba(246, 220, 146, .55)
   }
 
   .scrollhint {
@@ -424,8 +457,7 @@
     margin: 0
   }
 
-  .rv,
-  .rvf {
+  .rv {
     opacity: 0;
     filter: blur(7px);
     transition: opacity .5s ease, filter .5s ease, transform .5s ease
@@ -440,12 +472,6 @@
     transform: none;
     filter: none;
     transition: opacity 1.1s ease var(--d, 0s), filter 1.1s ease var(--d, 0s), transform 1.1s cubic-bezier(.2, .7, .2, 1) var(--d, 0s)
-  }
-
-  .sc.revealed .rvf {
-    opacity: 1;
-    filter: none;
-    transition: opacity 1.1s ease var(--d, 0s), filter 1.1s ease var(--d, 0s)
   }
 
   .t {
@@ -611,23 +637,7 @@
     }
   }
 
-  /* date scene */
-  .m-title {
-    font-family: var(--display);
-    font-size: 10cqw
-  }
-
-  .m-date {
-    font-family: var(--display);
-    font-size: 11.6cqw
-  }
-
-  .m-time {
-    font-family: var(--display);
-    font-size: 6.8cqw;
-    color: var(--gold-hi)
-  }
-
+  /* names and countdown */
   .names {
     display: flex;
     flex-direction: column;
@@ -884,8 +894,8 @@
   .ganesh {
     position: absolute;
     left: 50%;
-    top: 28%;
-    width: 58cqw;
+    top: 27%;
+    width: 54cqw;
     transform: translate(-50%, -50%);
     z-index: 2;
     opacity: 0
@@ -1560,8 +1570,7 @@
       animation: none
     }
 
-    .rv,
-    .rvf {
+    .rv {
       transition-duration: .01s !important
     }
 
@@ -1643,12 +1652,15 @@
         <div class="scrollhint"><span>नीचे स्क्रॉल करें</span><svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M6 9l6 6 6-6" />
           </svg></div>
-        <div class="copy" style="--top:61%;--gap:2.6cqw">
-          <p class="t wine d" style="--fs:7.4;--d:2.2s">॥ श्री गणेशाय नमः ॥</p>
+        <div class="copy" style="--top:63%;--gap:2.2cqw">
+          <p class="t wine d" style="--fs:7.4;--d:2.2s">॥ ॐ श्री गणेशाय नमः ॥</p>
           <div class="dv rv" style="--w:58%;--c:#b98028;--d:3s"><i></i><svg viewBox="0 0 40 16">
               <use href="#orn" />
             </svg><i></i></div>
-          <p class="t maroon" style="--fs:6;--d:3.5s">आप सभी सपरिवार<br>सादर आमंत्रित हैं ।</p>
+          <p class="t maroon" style="--fs:5.1;--d:3.5s">ॐ मङ्गलम् भगवान् विष्णुः, मङ्गलम् गरुडध्वजः।
+          मङ्गलम् पुण्डरीकाक्षः, मङ्गलाय तनो हरिः॥</p>
+          <p class="t maroon" style="--fs:5.1;--d:3.5s">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।
+          निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥</p>
         </div>
       </div>
     </section>
@@ -1667,36 +1679,8 @@
               <use href="#orn" />
             </svg><i></i></div>
           <p class="t maroon" style="--fs:9.4;--d:2.2s">सादर आमंत्रण</p>
-          <div class="names maroon" style="margin-top:2cqw"><span class="rv fl" style="--d:3.2s">वर - चि० पुनीत प्रताप
-              सिंह</span><span class="rv fr" style="--d:3.9s">वधू - आयु० प्राचालिका सिंह</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3 date: gold dust forms the words (Varanasi dusk) -->
-    <section class="sc" id="sDate">
-      <div class="face"
-        style="--img:url(img/s3.webp);--top:50%;--pos:50% 40%;--x0:-1%;--y0:1%;--x1:1%;--y1:-1%;--kbd:12s">
-        <div class="bg"></div>
-        <canvas id="fxd" class="fxd"></canvas>
-        <div class="shade"
-          style="--shade:radial-gradient(ellipse 90% 55% at 50% 50%,rgba(22,5,10,.74),rgba(22,5,10,.5) 70%),linear-gradient(rgba(22,5,10,.5),rgba(22,5,10,.6))">
-        </div>
-        <div class="copy" style="--gap:2.2cqw">
-          <p class="m-title gold shine rvf nw" data-form style="--d:.1s">शुभ विवाह</p>
-          <p class="m-date gold shine rvf nw" data-form style="--d:.3s">4 फरवरी 2027</p>
-          <p class="m-time rvf nw" data-form style="--d:.5s">रात्रि लग्नानुसार</p>
-          <div class="dv rvf" style="--w:52%;--c:#d9ae55;--d:.9s"><i></i><svg viewBox="0 0 40 16">
-              <use href="#orn" />
-            </svg><i></i></div>
-          <div class="names rvf" style="--d:1.2s"><span>वर - चि० पुनीत प्रताप सिंह</span><span>वधू - आयु० प्राचालिका
-              सिंह</span></div>
-          <div class="cd rvf" style="--d:1.6s">
-            <div class="u"><b id="cd-d">00</b><small>दिन</small></div>
-            <div class="u"><b id="cd-h">00</b><small>घंटे</small></div>
-            <div class="u"><b id="cd-m">00</b><small>मिनट</small></div>
-            <div class="u"><b id="cd-s">00</b><small>सेकंड</small></div>
-          </div>
+          <div class="names maroon" style="margin-top:2cqw"><span class="rv fl" style="--d:3.2s">वधू - आयु० प्रचालिका
+              सिंह</span><span class="rv fr" style="--d:3.9s">वर - चि० पूनित प्रताप सिंह</span></div>
         </div>
       </div>
     </section>
@@ -1752,14 +1736,20 @@
             src="video/vivah.mp4"></video></div>
         <div class="vshade"></div>
         <div class="copy" style="--top:13.5%;--gap:2.2cqw">
-          <p class="t gold d nw" style="--fs:11.5;--d:.4s">विवाह समारोह</p>
+          <p class="t gold d nw" style="--fs:9.2;--d:.4s">शुभ विवाह समारोह</p>
           <div class="dv rv" style="--w:54%;--c:#f0cf7c;--d:1s"><i></i><svg viewBox="0 0 40 16">
               <use href="#orn" />
             </svg><i></i></div>
           <p class="t gold" style="--fs:6.6;--d:1.4s">4 फरवरी 2027</p>
           <p class="t creamt" style="--fs:5;--d:2s">रात्रि लग्नानुसार</p>
         </div>
-        <div class="copy" style="--top:84%;--gap:1.6cqw">
+        <div class="copy" style="--top:82.5%;--gap:1.8cqw">
+          <div class="cd rv" style="--d:1.6s">
+            <div class="u"><b data-cd="d">00</b><small>दिन</small></div>
+            <div class="u"><b data-cd="h">00</b><small>घंटे</small></div>
+            <div class="u"><b data-cd="m">00</b><small>मिनट</small></div>
+            <div class="u"><b data-cd="s">00</b><small>सेकंड</small></div>
+          </div>
           <p class="t creamt" style="--fs:4.2;--d:1.8s">विवाह स्थल</p>
           <p class="t gold d" style="--fs:8;--d:2.2s">शिव मैरेज हॉल</p>
           <p class="t creamt" style="--fs:4.1;--d:2.8s;line-height:1.5">मुरारी इंटर कॉलेज के आगे,<br>ओवरब्रिज के
@@ -1804,7 +1794,7 @@
               <use href="#orn" />
             </svg><i></i></div>
           <a class="map rv" style="--d:.9s"
-            href="https://www.google.com/maps/place/Shobha+Marriage+Lawn/@26.8263452,83.5240429,1284m/data=!3m1!1e3!4m6!3m5!1s0x399159cfbbafcff3:0x32a11fd6a8cd3143!8m2!3d26.82935!4d83.5293575!16s%2Fg%2F11wv22_zrf!5m1!1e2?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+            href="https://www.google.com/maps/place/Shiv+lawn/@26.7532426,83.2038379,740m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3991397bdc510b5b:0x360f3782be199880!8m2!3d26.7532378!4d83.2064128!16s%2Fg%2F11j6tyx0rc!5m1!1e2?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
             target="_blank" rel="noopener" aria-label="शिव मैरेज हॉल, सहजनवा, गोरखपुर">
             <svg viewBox="0 0 400 250" role="img" aria-label="Map showing the wedding venue">
               <defs>
@@ -1855,7 +1845,7 @@
             </svg>
           </a>
           <a class="go rv" style="--d:1.3s"
-            href="https://www.google.com/maps/place/Shobha+Marriage+Lawn/@26.8263452,83.5240429,1284m/data=!3m1!1e3!4m6!3m5!1s0x399159cfbbafcff3:0x32a11fd6a8cd3143!8m2!3d26.82935!4d83.5293575!16s%2Fg%2F11wv22_zrf!5m1!1e2?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+            href="https://www.google.com/maps/place/Shiv+lawn/@26.7532426,83.2038379,740m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3991397bdc510b5b:0x360f3782be199880!8m2!3d26.7532378!4d83.2064128!16s%2Fg%2F11j6tyx0rc!5m1!1e2?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
             target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">
               <path
                 d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
@@ -1882,6 +1872,15 @@
   <canvas id="fxg"></canvas>
   <div class="prog"><b id="progb"></b></div>
   <nav class="dots" id="dots" aria-label="Sections"></nav>
+  <button class="ctl" id="snapbtn" type="button" aria-label="Scroll snap settings" aria-expanded="false"
+    aria-controls="snappanel"><svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3 6h11v2H3zm15 0h3v2h-3zM15 4h2v6h-2zM3 16h3v2H3zm7 0h11v2H10zM7 14h2v6H7z" />
+    </svg></button>
+  <div id="snappanel" hidden>
+    <label>scroll-snap-align (block)<select id="snapBlock"><option>start</option><option selected>center</option><option>end</option></select></label>
+    <label>scroll-snap-align (inline)<select id="snapInline"><option>start</option><option selected>center</option><option>end</option></select></label>
+    <label>scroll-snap-stop<select id="snapStop"><option selected>normal</option><option>always</option></select></label>
+  </div>
   <button class="ctl" id="music" type="button" aria-label="संगीत चालू / बंद"><svg viewBox="0 0 24 24"
       aria-hidden="true">
       <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z" />
@@ -1924,9 +1923,11 @@
             <use href="#orn" />
           </svg><i></i></div>
         <div class="c-names">
-          <p>वर - चि० पुनीत<br>प्रताप सिंह</p>
-          <p>वधू - आयु०<br>प्राचालिका सिंह</p>
+          <p>वधू - आयु०<br>प्रचालिका सिंह</p>
+          <p>वर - चि० <br>पूनित प्रताप सिंह</p>
+          
         </div>
+        <p class="c-time">प्रदीप कुमार सह 9455495880</p>
       </div>
     </div>
   </div>
@@ -2012,13 +2013,14 @@
     /* ---------- countdown to 4 Feb 2027 (IST) ---------- */
     (function () {
       var target = new Date('2027-02-04T00:00:00+05:30').getTime();
-      var ids = ['d', 'h', 'm', 's'].map(function (k) { return $('cd-' + k) });
+      var ids = ['d', 'h', 'm', 's'].map(function (k) { return document.querySelectorAll('[data-cd="' + k + '"]') });
+      function put(k, val) { ids[k].forEach(function (el) { el.textContent = val }) }
       function p(n) { return n < 10 ? '0' + n : '' + n }
       function tick() {
         var t = Math.max(0, target - Date.now()), s = Math.floor(t / 1000);
         var v = [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60];
-        ids[0].textContent = v[0] < 100 ? p(v[0]) : v[0];
-        for (var i = 1; i < 4; i++)ids[i].textContent = p(v[i]);
+        put(0, v[0] < 100 ? p(v[0]) : v[0]);
+        for (var i = 1; i < 4; i++)put(i, p(v[i]));
       }
       tick(); setInterval(tick, 1000);
     })();
@@ -2039,7 +2041,7 @@
     /* split text into words so each word can rise in on its own */
     (function () {
       var G = ['gold', 'wine', 'bronze'];
-      scroller.querySelectorAll('.copy p.t:not([data-form])').forEach(function (p) {
+      scroller.querySelectorAll('.copy p.t').forEach(function (p) {
         var cls = G.filter(function (c) { return p.classList.contains(c) });
         cls.forEach(function (c) { p.classList.remove(c) }); p.classList.remove('rv');
         var n = 0;
@@ -2065,62 +2067,18 @@
     }
     function sparksAt(x, y) { for (var i = 0; i < 46; i++) { var a = Math.random() * 6.283, v = 60 + Math.random() * 260; sparks.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 0, L: .9 + Math.random() * 1, s: 1 + Math.random() * 2.2 }) } }
 
-    /* date scene: gold dust forms the words */
-    var fd = $('fxd'), dx = fd.getContext('2d'), DW = 0, DH = 0, parts = [], form = { on: false, t0: 0, rev: false, fade: 1, ox: 0, oy: 0, petalUntil: 0 }, dateOn = false, spawn = 0;
-    function ease(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2 }
-    function easeOut(t) { return 1 - Math.pow(1 - t, 3) }
-    function dsize() { DW = faces[2].offsetWidth; DH = faces[2].offsetHeight; fd.width = Math.round(DW * dpr); fd.height = Math.round(DH * dpr) }
-    function dateTargets(sc) {
-      var face = faces[2], saveT = face.style.transform; face.style.transform = 'none';
-      var off = document.createElement('canvas'); off.width = Math.round(DW * dpr); off.height = Math.round(DH * dpr);
-      var o = off.getContext('2d'), sr = fd.getBoundingClientRect();
-      o.fillStyle = '#fff'; o.textAlign = 'center'; o.textBaseline = 'middle';
-      sc.querySelectorAll('[data-form]').forEach(function (e) {
-        var r = e.getBoundingClientRect(), cs = getComputedStyle(e), fs = parseFloat(cs.fontSize) * dpr;
-        o.font = cs.fontWeight + ' ' + fs + 'px ' + cs.fontFamily;
-        o.fillText(e.textContent.trim(), (r.left + r.width / 2 - sr.left) * dpr, (r.top + r.height / 2 - sr.top) * dpr + fs * .05);
-      });
-      face.style.transform = saveT;
-      var d = o.getImageData(0, 0, off.width, off.height).data, w = off.width, step = Math.max(2, Math.round(dpr * 2)), pts = [];
-      for (var y = 0; y < off.height; y += step)for (var x = 0; x < w; x += step)if (d[(y * w + x) * 4 + 3] > 140) pts.push([x / dpr, y / dpr]);
-      if (pts.length > 4200) { pts.sort(function () { return Math.random() - .5 }); pts.length = 4200 }
-      return pts;
-    }
-    function startForm() {
-      var sc = secs[2]; form.on = false; form.rev = false; form.fade = 1; parts = []; sc.classList.remove('revealed');
-      if (reduce) { sc.classList.add('revealed'); return }
-      var guard = setTimeout(function () { if (dateOn) sc.classList.add('revealed') }, 4500);
-      (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () {
-        if (!dateOn) return;
-        dsize();
-        var tg = dateTargets(sc), R = Math.min(DW, DH) * .5;
-        form.ox = DW * .6; form.oy = DH * .34;
-        parts = tg.map(function (t) {
-          var a = Math.random() * 6.283, rr = 50 + Math.random() * R;
-          return {
-            tx: t[0], ty: t[1], mx: form.ox + Math.cos(a) * rr, my: form.oy + Math.sin(a) * rr * .9, d: Math.random() * .9, sw: (Math.random() - .5) * 190, s: .7 + Math.random() * 1.5,
-            c: 'hsl(' + (36 + Math.random() * 14) + ',92%,' + (60 + Math.random() * 22) + '%)', tw: Math.random() * 6.28
-          };
-        });
-        form.t0 = performance.now(); form.on = true; clearTimeout(guard);
-      });
-    }
-
     /* sections wake up when they come into view */
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
-        var k = secs.indexOf(e.target);
         var vv = e.target.querySelector('video.bgv');
         if (vv) { if (e.isIntersecting && !reduce) { var pp = vv.play(); if (pp && pp.catch) pp.catch(function () { }) } else if (e.intersectionRatio === 0) { vv.pause() } }
         if (e.isIntersecting && e.intersectionRatio >= .35) {
           if (!e.target.classList.contains('on')) {
             e.target.classList.add('on');
             if (!reduce) { var r = e.target.getBoundingClientRect(); sparksAt(r.left + r.width * .5, Math.max(80, Math.min(GH - 80, r.top + r.height * .3))) }
-            if (k === 2) { dateOn = true; startForm() }
           }
         } else if (e.intersectionRatio === 0) {
-          e.target.classList.remove('on', 'revealed');
-          if (k === 2) { dateOn = false; form.on = false; parts = [] }
+          e.target.classList.remove('on');
         }
       });
     }, { root: scroller, threshold: [0, .05, .35] });
@@ -2163,44 +2121,23 @@
       });
       sec.addEventListener('pointerleave', function () { vs.style.setProperty('--vy', '0deg') });
     });
-    var tgt = 0, cur = 0, smoothing = false, idleT = 0, touching = false;
-    function maxS() { return scroller.scrollHeight - scroller.clientHeight }
-    function step() {
-      var diff = tgt - cur;
-      if (Math.abs(diff) < .5) { cur = tgt; scroller.scrollTop = cur; smoothing = false; return }
-      cur += diff * .12; scroller.scrollTop = cur; requestAnimationFrame(step);
-    }
-    scroller.addEventListener('wheel', function (e) {
-      if (e.ctrlKey || reduce) return;
-      e.preventDefault();
-      var d = e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? scroller.clientHeight : 1);
-      if (!smoothing) { cur = tgt = scroller.scrollTop }
-      tgt = Math.max(0, Math.min(maxS(), tgt + d));
-      if (!smoothing) { smoothing = true; requestAnimationFrame(step) }
-    }, { passive: false });
-    var prevSt = 0, dirv = 1;
-    function magnet() {
-      if (reduce || !running) return;
-      if (smoothing || touching) { idleT = setTimeout(magnet, 180); return }
-      var st = scroller.scrollTop, vh = scroller.clientHeight, cand = null;
-      secs.forEach(function (sec) {
-        var d = sec.offsetTop - st, ok = false;
-        if (dirv > 0) ok = (d > 1 && d < vh * .45) || (d < -1 && d > -vh * .12);
-        else ok = (d < -1 && d > -vh * .45) || (d > 1 && d < vh * .12);
-        if (ok && (cand === null || Math.abs(d) < Math.abs(cand))) cand = d;
-      });
-      if (cand !== null) scroller.scrollBy({ top: cand, behavior: 'smooth' });
-    }
-    scroller.addEventListener('touchstart', function () { touching = true }, { passive: true });
-    scroller.addEventListener('touchend', function () { touching = false }, { passive: true });
-    scroller.addEventListener('touchcancel', function () { touching = false }, { passive: true });
-    function onScroll() {
-      var st0 = scroller.scrollTop; if (Math.abs(st0 - prevSt) > .5) dirv = st0 > prevSt ? 1 : -1; prevSt = st0;
+    scroller.addEventListener('scroll', function () {
       if (!ticking) { ticking = true; requestAnimationFrame(upd) }
-      clearTimeout(idleT); idleT = setTimeout(magnet, 170);
+    }, { passive: true });
+
+    /* scroll snap controls: change the CSS from JavaScript */
+    var snapBtn = $('snapbtn'), snapPanel = $('snappanel');
+    function applySnap() {
+      film.style.setProperty('--snap-align', $('snapBlock').value + ' ' + $('snapInline').value);
+      film.style.setProperty('--snap-stop', $('snapStop').value);
     }
-    scroller.addEventListener('scroll', onScroll, { passive: true });
-    addEventListener('resize', function () { if (running) { gsize(); dsize(); upd() } });
+    snapBtn.addEventListener('click', function () {
+      snapPanel.hidden = !snapPanel.hidden;
+      snapBtn.setAttribute('aria-expanded', String(!snapPanel.hidden));
+    });
+    snapPanel.addEventListener('change', applySnap);
+    applySnap();
+    addEventListener('resize', function () { if (running) { gsize(); upd() } });
 
     function frame(now) {
       raf = requestAnimationFrame(frame);
@@ -2226,30 +2163,6 @@
         gx.fillStyle = t.c; gx.globalAlpha = .9; gx.beginPath(); gx.ellipse(0, 0, t.s, t.s * .55, 0, 0, 6.283); gx.fill(); gx.restore();
       }
       gx.globalAlpha = 1;
-      /* date dust */
-      dx.setTransform(dpr, 0, 0, dpr, 0, 0); dx.clearRect(0, 0, DW, DH);
-      if (form.on && dateOn) {
-        dx.globalCompositeOperation = 'lighter';
-        var T = (now - form.t0) / 1000;
-        if (T >= 2.5 && !form.rev) { form.rev = true; secs[2].classList.add('revealed'); form.petalUntil = T + 7 }
-        if (T > 3.1) form.fade = Math.max(0, 1 - (T - 3.1) / .9);
-        for (var k = 0; k < parts.length; k++) {
-          var p = parts[k], x, y;
-          if (T < .6) { var e = easeOut(T / .6); x = form.ox + (p.mx - form.ox) * e; y = form.oy + (p.my - form.oy) * e }
-          else {
-            var q = Math.min(1, Math.max(0, (T - .6 - p.d) / 1.4)), e2 = ease(q);
-            var ddx = p.tx - p.mx, ddy = p.ty - p.my, L = Math.hypot(ddx, ddy) || 1, sw = p.sw * Math.sin(Math.PI * e2);
-            x = p.mx + ddx * e2 - ddy / L * sw; y = p.my + ddy * e2 + ddx / L * sw;
-            if (q >= 1) { x += Math.sin(now / 300 + p.tw) * .5; y += Math.cos(now / 330 + p.tw) * .5 }
-          }
-          dx.globalAlpha = form.fade; dx.fillStyle = p.c;
-          var s = p.s * (1 + .25 * Math.sin(now / 180 + p.tw));
-          dx.fillRect(x - s / 2, y - s / 2, s, s);
-          if (k % 7 === 0) { dx.globalAlpha = form.fade * .18; dx.beginPath(); dx.arc(x, y, s * 3, 0, 6.283); dx.fill() }
-        }
-        dx.globalAlpha = 1;
-        if (form.fade <= 0 && T > 4) { parts = []; form.on = false }
-      }
     }
     function startFilm() {
       film.classList.add('live'); gsize(); running = true; last = 0;
@@ -2356,7 +2269,7 @@
       var bw = Math.min(200, Math.round(CH * .26)), bh = bw * 200 / 240;
       RH = Math.round(Math.min(66, bh * .42));
       ry = Math.round(.815 * ih);
-      var wpx = Math.min(iw * .56, boxW - 56), tt = .535 * ih, ah = (ry - .37 * bh - 4) - tt, u = Math.max(1.8, Math.min(wpx / 100, ah / 50));
+      var wpx = Math.min(iw * .56, boxW - 56), tt = .535 * ih, ah = (ry - .37 * bh - 4) - tt, u = Math.max(1.8, Math.min(wpx / 100, ah / 57));
       cover.style.setProperty('--cbw', boxW + 'px'); cover.style.setProperty('--bw', bw + 'px'); cover.style.setProperty('--bh', bh + 'px');
       cover.style.setProperty('--tt', tt + 'px'); cover.style.setProperty('--tw', (u * 100) + 'px'); cover.style.setProperty('--u', u + 'px');
       cover.style.setProperty('--ry', ry + 'px'); cover.style.setProperty('--vh', CH + 'px');
@@ -2417,3 +2330,4 @@
     cover.tabIndex = 0;
   })();
 </script>
+</html>
